@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """What Your Phone Battery Really Thinks of You.
 
-Writes one line, 25 words or fewer, in the voice of a phone
-battery at 3%, to <MAKEFUN_OUTPUT_DIR>/entry.txt (default
-/output).
+One line, 25 words or fewer, in the voice of a phone battery
+at 3%. Written to <MAKEFUN_OUTPUT_DIR>/entry.txt (default
+/output) as UTF-8 text of 1 to 200 characters.
 """
 
 import os
@@ -15,8 +15,6 @@ TEXT = (
     "apparently."
 )
 
-# Gate: /output/entry.txt must be UTF-8 text of 1 to 200 characters.
-# Brief: one line, 25 words or fewer, battery at 3%.
 MIN_TEXT_LENGTH = 1
 MAX_TEXT_LENGTH = 200
 MAX_WORDS = 25
@@ -41,6 +39,7 @@ def validate_text(text: str) -> str:
 
 
 def main() -> None:
+    # Validate before writing so a bad edit never reaches /output.
     validate_text(TEXT)
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
